@@ -1,424 +1,238 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2487.3">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'Songti SC'; -webkit-text-stroke: #000000}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'Songti SC'; -webkit-text-stroke: #000000; min-height: 17.0px}
-    span.s1 {font-kerning: none}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幸运刮刮乐 - 彩票游戏</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Microsoft YaHei', sans-serif; }
+        body { background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; color: #fff; }
+        .container { width: 100%; max-width: 1000px; background: rgba(0, 0, 0, 0.7); border-radius: 20px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5); overflow: hidden; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        header { background: rgba(139, 0, 0, 0.8); padding: 20px; text-align: center; border-bottom: 3px solid gold; }
+        h1 { font-size: 2.5rem; text-shadow: 0 0 10px gold; letter-spacing: 2px; }
+        .game-area { display: flex; flex-wrap: wrap; padding: 20px; gap: 20px; }
+        .shop, .scratch-area { flex: 1; min-width: 300px; background: rgba(30, 30, 50, 0.8); border-radius: 15px; padding: 20px; border: 1px solid rgba(255, 215, 0, 0.3); }
+        .shop-title, .scratch-title { text-align: center; margin-bottom: 20px; color: gold; font-size: 1.8rem; text-shadow: 0 0 5px gold; border-bottom: 2px solid rgba(255, 215, 0, 0.5); padding-bottom: 10px; }
+        .balance { text-align: center; font-size: 1.5rem; margin: 15px 0; background: rgba(0, 0, 0, 0.5); padding: 10px; border-radius: 10px; border: 1px solid gold; }
+        .tickets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 20px; }
+        .ticket { background: linear-gradient(135deg, #8B0000, #B22222); border-radius: 10px; padding: 15px; text-align: center; cursor: pointer; transition: all 0.3s; border: 2px solid rgba(255, 215, 0, 0.5); position: relative; overflow: hidden; height: 100%; }
+        .ticket:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4); }
+        .ticket h3 { font-size: 1.4rem; margin-bottom: 5px; color: gold; }
+        .ticket p { font-size: 0.9rem; opacity: 0.9; }
+        .ticket .price { font-size: 1.8rem; font-weight: bold; margin: 10px 0; color: #fff; text-shadow: 0 0 5px rgba(255, 255, 255, 0.8); }
+        .scratch-area { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .scratch-card { width: 280px; height: 180px; background: #f0f0f0; border-radius: 15px; position: relative; margin: 20px 0; overflow: hidden; border: 3px solid #ccc; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); display: none; }
+        .card-content { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #333; font-weight: bold; font-size: 1.4rem; text-align: center; padding: 10px; }
+        .prize-amount { font-size: 2.2rem; color: #ff0000; margin-top: 5px; text-shadow: 0 0 5px rgba(255, 0, 0, 0.5); }
+        .scratch-cover { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #c0c0c0, #e0e0e0); display: flex; justify-content: center; align-items: center; font-size: 1.2rem; color: #555; cursor: pointer; user-select: none; z-index: 10; text-align: center; padding: 10px; border-radius: 15px; transition: opacity 0.3s; }
+        .instructions { background: rgba(0, 0, 0, 0.5); padding: 15px; border-radius: 10px; margin-top: 15px; font-size: 0.9rem; text-align: center; border: 1px solid rgba(255, 255, 255, 0.2); }
+        .action-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 15px; }
+        button { padding: 12px 25px; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: all 0.3s; background: linear-gradient(135deg, #8B0000, #B22222); color: white; border: 1px solid rgba(255, 215, 0, 0.5); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+        button:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255, 215, 0, 0.5); background: linear-gradient(135deg, #B22222, #8B0000); }
+        button:disabled { background: #555; cursor: not-allowed; opacity: 0.6; transform: none; }
+        .message { text-align: center; margin-top: 15px; font-size: 1.1rem; min-height: 25px; color: #ffd700; font-weight: bold; text-shadow: 0 0 5px rgba(255, 215, 0, 0.7); }
+        .stats { background: rgba(0, 0, 0, 0.5); padding: 15px; border-radius: 10px; margin-top: 15px; font-size: 0.9rem; text-align: center; border: 1px solid rgba(255, 255, 255, 0.2); }
+        .stats span { color: gold; font-weight: bold; }
+        .highlight { animation: highlight 1s ease; }
+        @keyframes highlight { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        .win-animation { animation: winPulse 0.5s ease; }
+        @keyframes winPulse { 0% { transform: scale(1); } 50% { transform: scale(1.2); box-shadow: 0 0 30px gold; } 100% { transform: scale(1); } }
+        @media (max-width: 768px) { .game-area { flex-direction: column; } .tickets { grid-template-columns: 1fr; } h1 { font-size: 1.8rem; } }
+    </style>
 </head>
 <body>
-<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
-<p class="p1"><span class="s1">&lt;html lang="zh-CN"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;head&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;title&gt;幸运刮刮乐 - 彩票游戏&lt;/title&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;style&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Microsoft YaHei', sans-serif; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>body { background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; color: #fff; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.container { width: 100%; max-width: 1000px; background: rgba(0, 0, 0, 0.7); border-radius: 20px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5); overflow: hidden; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>header { background: rgba(139, 0, 0, 0.8); padding: 20px; text-align: center; border-bottom: 3px solid gold; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>h1 { font-size: 2.5rem; text-shadow: 0 0 10px gold; letter-spacing: 2px; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.game-area { display: flex; flex-wrap: wrap; padding: 20px; gap: 20px; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.shop, .scratch-area { flex: 1; min-width: 300px; background: rgba(30, 30, 50, 0.8); border-radius: 15px; padding: 20px; border: 1px solid rgba(255, 215, 0, 0.3); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.shop-title, .scratch-title { text-align: center; margin-bottom: 20px; color: gold; font-size: 1.8rem; text-shadow: 0 0 5px gold; border-bottom: 2px solid rgba(255, 215, 0, 0.5); padding-bottom: 10px; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.balance { text-align: center; font-size: 1.5rem; margin: 15px 0; background: rgba(0, 0, 0, 0.5); padding: 10px; border-radius: 10px; border: 1px solid gold; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.tickets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 20px; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.ticket { background: linear-gradient(135deg, #8B0000, #B22222); border-radius: 10px; padding: 15px; text-align: center; cursor: pointer; transition: all 0.3s; border: 2px solid rgba(255, 215, 0, 0.5); position: relative; overflow: hidden; height: 100%; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.ticket:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.ticket h3 { font-size: 1.4rem; margin-bottom: 5px; color: gold; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.ticket p { font-size: 0.9rem; opacity: 0.9; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.ticket .price { font-size: 1.8rem; font-weight: bold; margin: 10px 0; color: #fff; text-shadow: 0 0 5px rgba(255, 255, 255, 0.8); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.scratch-area { display: flex; flex-direction: column; align-items: center; justify-content: center; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.scratch-card { width: 280px; height: 180px; background: #f0f0f0; border-radius: 15px; position: relative; margin: 20px 0; overflow: hidden; border: 3px solid #ccc; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); display: none; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.card-content { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #333; font-weight: bold; font-size: 1.4rem; text-align: center; padding: 10px; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.prize-amount { font-size: 2.2rem; color: #ff0000; margin-top: 5px; text-shadow: 0 0 5px rgba(255, 0, 0, 0.5); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.scratch-cover { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #c0c0c0, #e0e0e0); display: flex; justify-content: center; align-items: center; font-size: 1.2rem; color: #555; cursor: pointer; user-select: none; z-index: 10; text-align: center; padding: 10px; border-radius: 15px; transition: opacity 0.3s; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.instructions { background: rgba(0, 0, 0, 0.5); padding: 15px; border-radius: 10px; margin-top: 15px; font-size: 0.9rem; text-align: center; border: 1px solid rgba(255, 255, 255, 0.2); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.action-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 15px; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>button { padding: 12px 25px; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: all 0.3s; background: linear-gradient(135deg, #8B0000, #B22222); color: white; border: 1px solid rgba(255, 215, 0, 0.5); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>button:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255, 215, 0, 0.5); background: linear-gradient(135deg, #B22222, #8B0000); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>button:disabled { background: #555; cursor: not-allowed; opacity: 0.6; transform: none; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.message { text-align: center; margin-top: 15px; font-size: 1.1rem; min-height: 25px; color: #ffd700; font-weight: bold; text-shadow: 0 0 5px rgba(255, 215, 0, 0.7); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.stats { background: rgba(0, 0, 0, 0.5); padding: 15px; border-radius: 10px; margin-top: 15px; font-size: 0.9rem; text-align: center; border: 1px solid rgba(255, 255, 255, 0.2); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.stats span { color: gold; font-weight: bold; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.highlight { animation: highlight 1s ease; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@keyframes highlight { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.win-animation { animation: winPulse 0.5s ease; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@keyframes winPulse { 0% { transform: scale(1); } 50% { transform: scale(1.2); box-shadow: 0 0 30px gold; } 100% { transform: scale(1); } }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@media (max-width: 768px) { .game-area { flex-direction: column; } .tickets { grid-template-columns: 1fr; } h1 { font-size: 1.8rem; } }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
-<p class="p1"><span class="s1">&lt;body&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="container"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;header&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h1&gt;🎉 幸运刮刮乐<span class="Apple-converted-space">  </span>🎉&lt;/h1&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p&gt;刮开涂层，赢取惊喜奖金！&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/header&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="game-area"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="shop"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h2 class="shop-title"&gt;🎟️ 彩票商店&lt;/h2&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="balance"&gt;当前资金: ¥&lt;span id="balance"&gt;200&lt;/span&gt;&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="tickets"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="ticket" data-price="10"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h3&gt;幸运十元&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="price"&gt;¥10&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p&gt;中奖概率: 80%&lt;br&gt;奖金范围: ¥5 - ¥30&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="ticket" data-price="20"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h3&gt;吉祥二十&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="price"&gt;¥20&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p&gt;中奖概率: 70%&lt;br&gt;奖金范围: ¥10 - ¥60&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="ticket" data-price="50"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h3&gt;至尊五十&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="price"&gt;¥50&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p&gt;中奖概率: 60%&lt;br&gt;奖金范围: ¥25 - ¥150&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="ticket" data-price="100"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h3&gt;幸运百元&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="price"&gt;¥100&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p&gt;中奖概率: 50%&lt;br&gt;奖金范围: ¥50 - ¥300&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="instructions"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>💡 点击上方彩票购买并开始刮奖&lt;br&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>不同价格的彩票有不同的中奖概率和奖金范围</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="stats"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>已购买: &lt;span id="tickets-bought"&gt;0&lt;/span&gt; 张 |</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>总花费: &lt;span id="total-spent"&gt;0&lt;/span&gt; 元 |</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>总奖金: &lt;span id="total-won"&gt;0&lt;/span&gt; 元</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="scratch-area"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h2 class="scratch-title"&gt;🎯 刮奖区域&lt;/h2&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="scratch-card" id="scratch-card"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="card-content"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div&gt;恭喜中奖！&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="prize-amount" id="prize-amount"&gt;¥0&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="scratch-cover" id="scratch-cover"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>刮这里&lt;br&gt;(按住鼠标拖动)</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="action-buttons"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button id="reset-btn"&gt;重置游戏&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button id="withdraw-btn"&gt;提取奖金&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="message" id="message"&gt;购买彩票开始游戏&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const gameState = {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>balance: 200,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>currentTicket: null,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>ticketsBought: 0,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>totalSpent: 0,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>totalWon: 0,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>isScratching: false,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>scratchPercentage: 0</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const ticketConfig = {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>10: {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>name: "幸运十元",</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>winProbability: 0.8,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>prizes: [</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 5, weight: 30 },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 10, weight: 30 },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 15, weight: 20 },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 20, weight: 15 },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 25, weight: 4 },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 30, weight: 1 }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>noPrizeText: "谢谢惠顾"</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>20: {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>name: "吉祥二十",</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>winProbability: 0.7,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>prizes: [</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 10, weight: 25 },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 20, weight: 25 },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 30, weight: 20 },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 40, weight: 15 },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 50, weight: 10 },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 60, weight: 5 }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>noPrizeText: "再接再厉"</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>50: {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>name: "至尊五十",</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>winProbability: 0.6,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>prizes: [</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 25, weight: 20 },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 50, weight: 20 },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 75, weight: 20 },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 100, weight: 20 },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 125, weight: 15 },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 150, weight: 5 }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>noPrizeText: "谢谢参与"</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>100: {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>name: "幸运百元",</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>winProbability: 0.5,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>prizes: [</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 50, weight: 20 },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 100, weight: 20 },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 150, weight: 20 },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 200, weight: 20 },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 250, weight: 15 },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: 300, weight: 5 }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>noPrizeText: "下次好运"</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const balanceEl = document.getElementById('balance');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const ticketsBoughtEl = document.getElementById('tickets-bought');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const totalSpentEl = document.getElementById('total-spent');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const totalWonEl = document.getElementById('total-won');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const scratchCardEl = document.getElementById('scratch-card');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const scratchCoverEl = document.getElementById('scratch-cover');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const prizeAmountEl = document.getElementById('prize-amount');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const messageEl = document.getElementById('message');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const resetBtn = document.getElementById('reset-btn');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const withdrawBtn = document.getElementById('withdraw-btn');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const ticketElements = document.querySelectorAll('.ticket');</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ticketElements.forEach(ticket =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>ticket.addEventListener('click', () =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const price = parseInt(ticket.dataset.price);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>buyTicket(price);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>scratchCoverEl.addEventListener('mousedown', startScratching);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>scratchCoverEl.addEventListener('mousemove', scratch);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>scratchCoverEl.addEventListener('mouseup', stopScratching);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>scratchCoverEl.addEventListener('mouseleave', stopScratching);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>scratchCoverEl.addEventListener('touchstart', (e) =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>e.preventDefault();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>startScratching(e.touches[0]);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>scratchCoverEl.addEventListener('touchmove', (e) =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>e.preventDefault();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (gameState.isScratching) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>scratch(e.touches[0]);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>scratchCoverEl.addEventListener('touchend', stopScratching);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>resetBtn.addEventListener('click', resetGame);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>withdrawBtn.addEventListener('click', withdrawPrize);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function buyTicket(price) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (gameState.balance &lt; price) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>showMessage("资金不足！请先提取奖金或重置游戏。", "error");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>return;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gameState.balance -= price;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gameState.ticketsBought++;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gameState.totalSpent += price;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>updateUI();</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const config = ticketConfig[price];</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gameState.currentTicket = {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>price: price,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>config: config,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>prize: generatePrize(config)</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>};</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>scratchCardEl.style.display = 'block';</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>scratchCoverEl.style.opacity = '1';</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>scratchCoverEl.style.cursor = 'pointer';</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>scratchCoverEl.textContent = "刮这里\n(按住鼠标拖动)";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>scratchCoverEl.style.pointerEvents = 'auto';</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>prizeAmountEl.textContent = "";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>prizeAmountEl.style.display = 'none';</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gameState.scratchPercentage = 0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gameState.isScratching = false;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>showMessage(`已购买 ${config.name}! 开始刮奖吧！`, "success");</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>ticket.classList.add('highlight');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; ticket.classList.remove('highlight'), 500);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function generatePrize(config) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const win = Math.random() &lt; config.winProbability;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!win) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>return { amount: 0, text: config.noPrizeText };</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const totalWeight = config.prizes.reduce((sum, prize) =&gt; sum + prize.weight, 0);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let random = Math.random() * totalWeight;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>for (const prize of config.prizes) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>random -= prize.weight;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (random &lt;= 0) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>return { amount: prize.value, text: `¥${prize.value}` };</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>return { amount: 0, text: config.noPrizeText };</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function startScratching(e) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!gameState.currentTicket) return;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gameState.isScratching = true;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>scratch(e);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function scratch(e) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!gameState.isScratching) return;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const rect = scratchCoverEl.getBoundingClientRect();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const x = (e.clientX || e.pageX) - rect.left;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const y = (e.clientY || e.pageY) - rect.top;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const size = 30;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const element = document.createElement('div');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>element.style.position = 'absolute';</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>element.style.left = `${x - size/2}px`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>element.style.top = `${y - size/2}px`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>element.style.width = `${size}px`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>element.style.height = `${size}px`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>element.style.borderRadius = '50%';</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>element.style.background = 'rgba(0,0,0,0.8)';</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>element.style.pointerEvents = 'none';</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>element.style.zIndex = '11';</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>scratchCoverEl.appendChild(element);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gameState.scratchPercentage += 2;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (gameState.scratchPercentage &gt; 60) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>revealPrize();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}, 300);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function stopScratching() {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gameState.isScratching = false;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function revealPrize() {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!gameState.currentTicket) return;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const prize = gameState.currentTicket.prize;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const price = gameState.currentTicket.price;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>prizeAmountEl.style.display = 'block';</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (prize.amount &gt; 0) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>prizeAmountEl.textContent = prize.text;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>prizeAmountEl.style.color = '#ff0000';</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>gameState.balance += prize.amount;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>gameState.totalWon += prize.amount;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>scratchCardEl.classList.add('win-animation');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; scratchCardEl.classList.remove('win-animation'), 500);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>showMessage(`恭喜！获得 ¥${prize.amount}!`, "success");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>prizeAmountEl.textContent = prize.text;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>prizeAmountEl.style.color = '#333';</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>showMessage(`很遗憾，未中奖。`, "error");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>scratchCoverEl.style.opacity = '0';</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>scratchCoverEl.style.pointerEvents = 'none';</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>scratchCoverEl.textContent = "";</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>updateUI();</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gameState.currentTicket = null;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function withdrawPrize() {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (gameState.totalWon === 0) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>showMessage("还没有赢得奖金呢！", "error");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>return;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>showMessage(`成功提取 ¥${gameState.totalWon}！`, "success");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>resetGame();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function resetGame() {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gameState.balance = 200;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gameState.ticketsBought = 0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gameState.totalSpent = 0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gameState.totalWon = 0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gameState.currentTicket = null;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gameState.isScratching = false;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gameState.scratchPercentage = 0;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>scratchCardEl.style.display = 'none';</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>scratchCoverEl.innerHTML = "刮这里&lt;br&gt;(按住鼠标拖动)";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>prizeAmountEl.style.display = 'none';</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>updateUI();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>showMessage("游戏已重置！初始资金 ¥200", "info");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function updateUI() {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>balanceEl.textContent = gameState.balance;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>ticketsBoughtEl.textContent = gameState.ticketsBought;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>totalSpentEl.textContent = gameState.totalSpent;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>totalWonEl.textContent = gameState.totalWon;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>withdrawBtn.disabled = gameState.totalWon === 0;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>ticketElements.forEach(ticket =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const price = parseInt(ticket.dataset.price);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>ticket.style.opacity = gameState.balance &gt;= price ? '1' : '0.5';</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>ticket.style.cursor = gameState.balance &gt;= price ? 'pointer' : 'not-allowed';</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function showMessage(text, type) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>messageEl.textContent = text;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>messageEl.style.color = type === "error" ? "#ff6b6b" : type === "success" ? "#51cf66" : "#ffd700";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>messageEl.style.textShadow = "0 0 8px rgba(255,255,255,0.7)";</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>messageEl.style.color = "#ffd700";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>messageEl.style.textShadow = "0 0 5px rgba(255, 215, 0, 0.7)";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}, 3000);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>updateUI();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
-</body>
-</html>
+    <div class="container">
+        <header>
+            <h1>🎉 幸运刮刮乐 🎉</h1>
+            <p>刮开涂层，赢取奖金！</p>
+        </header>
+
+        <div class="game-area">
+            <div class="shop">
+                <h2 class="shop-title">🎟️ 彩票商店</h2>
+                <div class="balance">当前资金： ¥<span id="balance">200</span></div>
+
+                <div class="tickets">
+                    <div class="ticket" data-price="10">
+                        <h3>幸运十元</h3>
+                        <div class="price">¥10</div>
+                        <p>中奖概率：80%<br>奖金范围：¥5 - ¥30</p>
+                    </div>
+                    <div class="ticket" data-price="20">
+                        <h3>吉祥二十</h3>
+                        <div class="price">¥20</div>
+                        <p>中奖概率：70%<br>奖金范围：¥10 - ¥60</p>
+                    </div>
+                    <div class="ticket" data-price="50">
+                        <h3>至尊五十</h3>
+                        <div class="price">¥50</div>
+                        <p>中奖概率：60%<br>奖金范围：¥25 - ¥150</p>
+                    </div>
+                    <div class="ticket" data-price="100">
+                        <h3>幸运百元</h3>
+                        <div class="price">¥100</div>
+                        <p>中奖概率：50%<br>奖金范围：¥50 - ¥300</p>
+                    </div>
+                </div>
+
+                <div class="instructions">
+                    💡 点击上方彩票购买并开始刮奖<br>
+                    不同价格的彩票有不同的中奖概率和奖金范围
+                </div>
+
+                <div class="stats">
+                    已购买: <span id="tickets-bought">0</span> 张 | 
+                    总支出：<span id="total-spent">0</span> 元 | 
+                    总奖金：<span id="total-won">0</span> 元
+                </div>
+            </div>
+
+            <div class="scratch-area">
+                <h2 class="scratch-title">🎯 刮奖区域</h2>
+                <div class="scratch-card" id="scratch-card">
+                    <div class="card-content">
+                        <div id="prize-text">恭喜中奖！</div>
+                        <div class="prize-amount" id="prize-amount">¥0</div>
+                    </div>
+                    <div class="scratch-cover" id="scratch-cover">
+                        刮这里<br>(按住鼠标/手指涂抹)
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="reset-btn">重置游戏</button>
+                    <button id="withdraw-btn">获取奖金</button>
+                </div>
+                <div class="message" id="message">购买彩票开始游戏</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const gameState = {
+            balance: 200,
+            currentTicket: null,
+            ticketsBought: 0,
+            totalSpent: 0,
+            totalWon: 0,
+            isScratching: false,
+            scratchPercentage: 0
+        };
+
+        const ticketConfig = {
+            10: { name: "幸运十元", winProbability: 0.8, prizes: [{v: 5, w: 30}, {v: 10, w: 30}, {v: 15, w: 20}, {v: 20, w: 15}, {v: 25, w: 4}, {v: 30, w: 1}], noPrizeText: "谢谢惠顾" },
+            20: { name: "吉祥二十", winProbability: 0.7, prizes: [{v: 10, w: 25}, {v: 20, w: 25}, {v: 30, w: 20}, {v: 40, w: 15}, {v: 50, w: 10}, {v: 60, w: 5}], noPrizeText: "再接再厉" },
+            50: { name: "至尊五十", winProbability: 0.6, prizes: [{v: 25, w: 20}, {v: 50, w: 20}, {v: 75, w: 20}, {v: 100, w: 20}, {v: 125, w: 15}, {v: 150, w: 5}], noPrizeText: "谢谢参与" },
+            100: { name: "幸运百元", winProbability: 0.5, prizes: [{v: 50, w: 20}, {v: 100, w: 20}, {v: 150, w: 20}, {v: 200, w: 20}, {v: 250, w: 15}, {v: 300, w: 5}], noPrizeText: "下次好运" }
+        };
+
+        const balanceEl = document.getElementById('balance');
+        const ticketsBoughtEl = document.getElementById('tickets-bought');
+        const totalSpentEl = document.getElementById('total-spent');
+        const totalWonEl = document.getElementById('total-won');
+        const scratchCardEl = document.getElementById('scratch-card');
+        const scratchCoverEl = document.getElementById('scratch-cover');
+        const prizeAmountEl = document.getElementById('prize-amount');
+        const prizeTextEl = document.getElementById('prize-text');
+        const messageEl = document.getElementById('message');
+        const resetBtn = document.getElementById('reset-btn');
+        const withdrawBtn = document.getElementById('withdraw-btn');
+        const ticketElements = document.querySelectorAll('.ticket');
+
+        ticketElements.forEach(ticket => {
+            ticket.addEventListener('click', () => buyTicket(parseInt(ticket.dataset.price), ticket));
+        });
+
+        function buyTicket(price, el) {
+            if (gameState.balance < price) {
+                showMessage("资金不足！", "error");
+                return;
+            }
+            if (gameState.currentTicket) {
+                showMessage("请先刮完当前的彩票！", "error");
+                return;
+            }
+
+            gameState.balance -= price;
+            gameState.ticketsBought++;
+            gameState.totalSpent += price;
+            
+            const config = ticketConfig[price];
+            gameState.currentTicket = { price, config, prize: generatePrize(config) };
+
+            // 重置刮奖区
+            scratchCardEl.style.display = 'block';
+            scratchCoverEl.style.opacity = '1';
+            scratchCoverEl.innerHTML = "刮这里<br>(拖动鼠标)";
+            scratchCoverEl.style.pointerEvents = 'auto';
+            scratchCoverEl.querySelectorAll('.scratch-bit').forEach(bit => bit.remove());
+            
+            prizeAmountEl.textContent = "";
+            gameState.scratchPercentage = 0;
+            
+            updateUI();
+            showMessage(`购买成功！开始刮奖`, "success");
+            el.classList.add('highlight');
+            setTimeout(() => el.classList.remove('highlight'), 500);
+        }
+
+        function generatePrize(config) {
+            if (Math.random() > config.winProbability) return { amount: 0, text: config.noPrizeText };
+            const totalWeight = config.prizes.reduce((s, p) => s + p.w, 0);
+            let random = Math.random() * totalWeight;
+            for (const p of config.prizes) {
+                random -= p.w;
+                if (random <= 0) return { amount: p.v, text: `¥${p.v}` };
+            }
+            return { amount: 0, text: config.noPrizeText };
+        }
+
+        // 简化的刮奖逻辑
+        scratchCoverEl.addEventListener('mousemove', (e) => {
+            if (e.buttons !== 1 || !gameState.currentTicket) return;
+            createScratchBit(e.offsetX, e.offsetY);
+        });
+
+        scratchCoverEl.addEventListener('touchmove', (e) => {
+            if (!gameState.currentTicket) return;
+            const rect = scratchCoverEl.getBoundingClientRect();
+            const touch = e.touches[0];
+            createScratchBit(touch.clientX - rect.left, touch.clientY - rect.top);
+        }, {passive: false});
+
+        function createScratchBit(x, y) {
+            const bit = document.createElement('div');
+            bit.className = 'scratch-bit';
+            Object.assign(bit.style, {
+                position: 'absolute', left: x-15+'px', top: y-15+'px',
+                width: '30px', height: '30px', borderRadius: '50%',
+                background: 'black', pointerEvents: 'none', zIndex: '11'
+            });
+            scratchCoverEl.appendChild(bit);
+            gameState.scratchPercentage++;
+            if (gameState.scratchPercentage > 50) revealPrize();
+        }
+
+        function revealPrize() {
+            if (!gameState.currentTicket) return;
+            const prize = gameState.currentTicket.prize;
+            prizeAmountEl.textContent = prize.text;
+            prizeTextEl.textContent = prize.amount > 0 ? "恭喜中奖！" : "很遗憾";
+            
+            if (prize.amount > 0) {
+                gameState.balance += prize.amount;
+                gameState.totalWon += prize.amount;
+                scratchCardEl.classList.add('win-animation');
+                setTimeout(() => scratchCardEl.classList.remove('win-animation'), 500);
+            }
+
+            scratchCoverEl.style.opacity = '0';
+            scratchCoverEl.style.pointerEvents = 'none';
+            gameState.currentTicket = null;
+            updateUI();
+        }
+
+        function updateUI() {
+            balanceEl.textContent = gameState.balance;
+            ticketsBoughtEl.textContent = gameState.ticketsBought;
+            totalSpentEl.textContent = gameState.totalSpent
